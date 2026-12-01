@@ -20,7 +20,7 @@ import time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -90,13 +90,16 @@ def fetch_weather():
     })
     url = "https://api.open-meteo.com/v1/forecast?" + params
     last = None
-    for _ in range(3):
+    for attempt in range(1, 6):
         try:
-            with urlopen(url, timeout=20) as r:
+            req = Request(url, headers={"User-Agent": "kindle-meteo/1.0"})
+            with urlopen(req, timeout=20) as r:
                 return json.load(r)
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(5)
+            print(f"tentativo {attempt}/5 fallito: {e}", flush=True)
+            if attempt < 5:
+                time.sleep(10 * attempt)   # pause crescenti: 10, 20, 30, 40 s
     raise last
 
 
