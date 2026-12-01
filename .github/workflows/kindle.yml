@@ -2,7 +2,7 @@ name: Kindle weather
 
 on:
   schedule:
-    - cron: "10 * * * *"
+        - cron: "12,32,52 * * * *"
   workflow_dispatch:
 
 permissions:
