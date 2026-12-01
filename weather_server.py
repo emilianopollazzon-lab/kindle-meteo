@@ -219,7 +219,7 @@ def render(data):
     temps = hourly["temperature_2m"][start:start + 25]
     probs = hourly["precipitation_probability"][start:start + 25]
     tt = times[start:start + 25]
-    gx0, gx1, gy0, gy1 = MARGIN + 20, W - MARGIN - 14, 565, 668
+    gx0, gx1, gy0, gy1 = MARGIN + 20, W - MARGIN - 14, 590, 668
     d.text((MARGIN, 515), "Prossime 24 ore", font=font(26, True), fill=0)
     tmin, tmax = min(temps), max(temps)
     span = max(tmax - tmin, 4)
@@ -247,11 +247,11 @@ def render(data):
     d.line([MARGIN, 745, W - MARGIN, 745], fill=0, width=2)
 
     # Previsioni 5 giorni
-    row_h = 46
+    row_h = 44
     for r in range(5):
         i = r + 1 if r + 1 < len(daily["time"]) else r
         day = datetime.fromisoformat(daily["time"][i])
-        y = 758 + r * row_h
+        y = 754 + r * row_h
         label = DAYS_LONG[day.weekday()].capitalize()
         d.text((MARGIN, y + row_h / 2), label, font=font(28, True), fill=0, anchor="lm")
         icon(d, describe(daily["weather_code"][i])[1], 350, y + row_h / 2, 44)
@@ -263,8 +263,9 @@ def render(data):
                font=font(30, True), fill=0, anchor="rm")
 
     # Piè di pagina
-    d.line([MARGIN, 994, W - MARGIN, 994], fill=0, width=2)
-    d.text((W // 2, 1010), f"Aggiornato alle {now:%H:%M}", font=font(18), fill=0, anchor="mm")
+    d.line([MARGIN, 978, W - MARGIN, 978], fill=0, width=2)
+    # La riga 41 della griglia di eips (y 984-1008) ospita la batteria scritta dal Kindle: stessa fascia
+    d.text((MARGIN, 993), f"Aggiornato alle {now:%H:%M}", font=font(18), fill=0, anchor="lm")
     return img
 
 
